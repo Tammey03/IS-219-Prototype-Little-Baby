@@ -1,0 +1,84 @@
+/* ===== LITTLEBABY AI – VISUELL CHATPROTOTYPE ===== */
+.ai-widget {
+    --ai-bunn: calc(80px + env(safe-area-inset-bottom, 0px));
+    --ai-hoyre: max(16px, env(safe-area-inset-right, 0px));
+    position: fixed;
+    right: var(--ai-hoyre);
+    bottom: var(--ai-bunn);
+    z-index: 90;
+    display: grid;
+    justify-items: end;
+    width: min(390px, calc(100% - var(--ai-hoyre) - 16px));
+    pointer-events: none;
+}
+.ai-widget > * { pointer-events: auto; }
+.ai-widget button {
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #dce9de;
+    color: #343b37;
+    font: inherit;
+    cursor: pointer;
+}
+.ai-widget button:hover { background: #cbdcce; }
+.ai-widget .ai-boble {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 24px 24px 6px 24px;
+    background: #425d49;
+    color: white;
+    text-align: left;
+    box-shadow: 0 4px 14px rgb(52 59 55 / 20%);
+}
+.ai-widget .ai-boble:hover { background: #354c3b; }
+.ai-bobletekst { display: block; font-size: 14px; }
+.ai-kort {
+    width: 100%;
+    max-height: calc(100dvh - var(--ai-bunn) - 16px);
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #e8e1da;
+    border-radius: 22px;
+    background: white;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 4px 18px rgb(52 59 55 / 18%);
+}
+.ai-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-topp h2 { margin: 0; color: #243b58; }
+.ai-topp button { min-width: 46px; padding: 0; font-size: 24px; }
+.ai-demo { color: #59635d; font-size: 14px; }
+.ai-intro, .ai-samtale { background: #f2f1f7; border-radius: 20px; }
+.ai-intro { padding: 20px; }
+.ai-forslag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ai-widget .ai-forslag button { background: #e5f3f8; }
+.ai-widget .ai-forslag button:hover { background: #d4e9f2; }
+.ai-samtale {
+    height: clamp(96px, 25dvh, 240px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #e8e1da;
+    padding: 16px;
+}
+.ai-melding { margin-bottom: 14px; padding: 14px; border-radius: 16px; background: white; overflow-wrap: anywhere; }
+.ai-melding p { margin: 6px 0; }
+.ai-melding strong { font-size: 14px; }
+.ai-bruker { margin-left: 24px; background: #dce9de; }
+.ai-skjema { margin-top: 16px; }
+.ai-skrivefelt { display: flex; align-items: center; gap: 8px; }
+.ai-skrivefelt input[type="text"] { flex: 1; min-width: 0; }
+.ai-widget .ai-nullstill { margin-top: 12px; background: transparent; text-decoration: underline; }
+@media (max-width: 767px) {
+    .portal, .barneside, .temaoppsett {
+        padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+    }
+}
+@media (min-width: 768px) {
+    .ai-widget { --ai-bunn: max(24px, env(safe-area-inset-bottom, 0px)); }
+    .ai-kort { max-height: calc(100dvh - var(--ai-bunn) - 80px - env(safe-area-inset-top, 0px)); }
+}
